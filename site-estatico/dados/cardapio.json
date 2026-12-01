@@ -555,7 +555,7 @@
         "P": 32,
         "M": 36,
         "G": 40,
-        "GG": 55
+        "GG": 58
       },
       "kind": "pizza"
     },
@@ -568,7 +568,7 @@
         "P": 32,
         "M": 36,
         "G": 40,
-        "GG": 55
+        "GG": 58
       },
       "kind": "pizza"
     },
@@ -581,7 +581,7 @@
         "P": 32,
         "M": 36,
         "G": 40,
-        "GG": 55
+        "GG": 58
       },
       "kind": "pizza"
     },
@@ -594,7 +594,7 @@
         "P": 32,
         "M": 36,
         "G": 40,
-        "GG": 55
+        "GG": 58
       },
       "kind": "pizza"
     },
@@ -607,7 +607,7 @@
         "P": 32,
         "M": 36,
         "G": 40,
-        "GG": 55
+        "GG": 58
       },
       "kind": "pizza"
     },
@@ -620,7 +620,7 @@
         "P": 32,
         "M": 36,
         "G": 40,
-        "GG": 55
+        "GG": 58
       },
       "kind": "pizza"
     },
@@ -1376,7 +1376,7 @@
       "name": "CAIPIRINHA TRADICIONAL",
       "desc": "",
       "prices": {
-        "Unidade": 8
+        "Unidade": 13
       },
       "kind": "regular"
     },
@@ -1386,7 +1386,7 @@
       "name": "CAIPIRINHA SABORES",
       "desc": "",
       "prices": {
-        "Unidade": 9
+        "Unidade": 13
       },
       "kind": "regular"
     },
@@ -1396,7 +1396,7 @@
       "name": "CAIPIROSCA TRADICIONAL",
       "desc": "",
       "prices": {
-        "Unidade": 9
+        "Unidade": 15
       },
       "kind": "regular"
     },
@@ -1406,7 +1406,7 @@
       "name": "CAIPIROSCA SABORES",
       "desc": "",
       "prices": {
-        "Unidade": 10
+        "Unidade": 15
       },
       "kind": "regular"
     },
