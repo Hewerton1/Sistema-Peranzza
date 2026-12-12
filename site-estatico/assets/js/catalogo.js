@@ -14,6 +14,27 @@ let selected = null;
 let sz = '';
 let qty = 1;
 let cart = [];
+// Taxa única por pedido de pratos/porções elegíveis, mesmo com bebidas.
+// Demais pedidos de entrega mantêm a confirmação pela pizzaria.
+function calculateDeliveryFee(items, modality) {
+  if (modality !== 'Entrega' || !items.length) return 0;
+  const hasEligible = items.some(item => item.entregaFixa === true);
+  const onlyEligibleOrDrinks = items.every(item => item.entregaFixa === true || item.acompanhamentoBebida === true);
+  return hasEligible && onlyEligibleOrDrinks ? 4 : null;
+}
+function orderTotals(items = cart, modality = $('#orderType').value) {
+  const subtotal = items.reduce((total, item) => total + item.unit * item.qty, 0);
+  const fee = calculateDeliveryFee(items, modality);
+  return {subtotal, fee, total: fee === null ? null : subtotal + fee};
+}
+function renderOrderTotals() {
+  const {subtotal, fee, total} = orderTotals();
+  $('#subtotal').textContent = money(subtotal);
+  $('#deliveryFee').textContent = fee === null ? 'A confirmar' : money(fee);
+  $('#orderTotal').textContent = total === null ? money(subtotal) + ' + entrega' : money(total);
+  $('#mobileTotal').textContent = money(total === null ? subtotal : total);
+  $('#mobileCount').textContent = cart.reduce((sum,item)=>sum+item.qty,0);
+}
 const pizza = product => product.kind === 'pizza';
 const cats = ['Todos','Tradicionais','Especiais','Premium salgadas','Doces tradicionais','Doces Premium','Pratos','Panquecas','Porções','Sobremesas','Sucos','Bebidas','Drinks e destilados'];
 const pizzaCats = cats.filter(cat => ['Tradicionais','Especiais','Premium salgadas','Doces tradicionais','Doces Premium'].includes(cat));
@@ -126,6 +147,7 @@ function openProduct(id) {
   $('#productCat').textContent = selected.cat;
   $('#productTitle').textContent = selected.name;
   $('#productDesc').textContent = selected.desc;
+  $('#sizeLabel').textContent = selected.kind === 'refrigerante' ? 'Escolha o sabor do refrigerante' : 'Escolha o tamanho';
   $('#half').checked = false;
   $('#ggFlavorCount').value = '1';
   $('#extraCat').checked = false;
@@ -213,7 +235,7 @@ $('#addToCart').onclick = () => {
     }
   }
   if (selected.kind === 'panqueca' && $('#extraCat').checked) details += ' · Catupiry original';
-  cart.push({name, details, qty, unit: unitPrice()});
+  cart.push({name, details, qty, unit: unitPrice(), entregaFixa: selected.entregaFixa === true, acompanhamentoBebida: ['Bebidas','Sucos','Drinks e destilados'].includes(selected.cat)});
   hide('productOverlay');
   renderCart();
   show('cartOverlay');
@@ -225,7 +247,7 @@ function renderCart() {
     <small>${escapeHtml(item.details)}</small>
     <button data-dec="${i}">−</button><button data-inc="${i}">+</button><button data-del="${i}">Remover</button>
     </div>`).join('') : '<p class="hint">Seu carrinho está vazio. Escolha os produtos no cardápio.</p>';
-  $('#subtotal').textContent = money(cart.reduce((total, item) => total + item.unit * item.qty, 0));
+  renderOrderTotals();
   document.querySelectorAll('[data-dec]').forEach(button => button.onclick = () => {
     const i = Number(button.dataset.dec);
     cart[i].qty -= 1;
@@ -247,7 +269,7 @@ $('#addMoreItems').onclick = () => {
   document.querySelector('#cardapio').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
 };
 $('#cartOpen').onclick = () => {renderCart(); show('cartOverlay');};
-$('#orderType').onchange = () => {$('#addressWrap').hidden = $('#orderType').value === 'Retirada';};
+$('#orderType').onchange = () => {$('#addressWrap').hidden = $('#orderType').value === 'Retirada'; renderOrderTotals(); $('#checkoutResult').hidden = true; $('#orderThanks').hidden = true;};
 // Fallback: pedido-whatsapp.js configura a validação detalhada e o link do WhatsApp.
 $('#checkout').onclick = () => {
   if (!cart.length) {alert('Adicione pelo menos um produto.'); return;}

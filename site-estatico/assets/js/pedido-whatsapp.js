@@ -16,13 +16,15 @@ window.PERANZZA_CONFIG_READY.then(()=>{
   if(!cart.length){alert('Adicione ao menos um produto ao carrinho.');return null}
   if(!name){alert('Informe seu nome para identificar o pedido.');byId('customerName').focus();return null}
   if(delivery&&(!address||!district)){alert('Para entrega, informe rua, número e bairro.');(!address?byId('address'):byId('bairro')).focus();return null}
+  const totals=orderTotals(cart, orderType.value);
   const formatted=cart.map((item,i)=>`${i+1}. ${item.qty}× ${item.name}\n   ${item.details}\n   ${money(item.unit)} cada — ${money(item.qty*item.unit)}`);
   const lines=[
    '🍕 *PEDIDO • PIZZARIA PERANZZA*',
    '',
    ...formatted.flatMap(item=>[item,'']),
-   '*SUBTOTAL DOS PRODUTOS:* '+money(cart.reduce((s,x)=>s+x.unit*x.qty,0)),
-   '*Taxa de entrega:* a confirmar',
+   '*SUBTOTAL DOS PRODUTOS:* '+money(totals.subtotal),
+   '*Taxa de entrega:* '+(totals.fee===null?'a confirmar':money(totals.fee)),
+   '*TOTAL:* '+(totals.total===null?money(totals.subtotal)+' + entrega a confirmar':money(totals.total)),
    '',
    '*DADOS DO CLIENTE*',
    '*Nome:* '+name,

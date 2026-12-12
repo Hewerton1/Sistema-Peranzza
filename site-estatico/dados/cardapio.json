@@ -880,7 +880,8 @@
         "M": 65,
         "G": 80
       },
-      "kind": "regular"
+      "kind": "regular",
+      "entregaFixa": true
     },
     {
       "id": 68,
@@ -890,7 +891,8 @@
       "prices": {
         "Único": 45
       },
-      "kind": "regular"
+      "kind": "regular",
+      "entregaFixa": true
     },
     {
       "id": 69,
@@ -900,7 +902,8 @@
       "prices": {
         "Único": 25
       },
-      "kind": "regular"
+      "kind": "regular",
+      "entregaFixa": true
     },
     {
       "id": 70,
@@ -961,7 +964,8 @@
         "M": 16,
         "G": 20
       },
-      "kind": "regular"
+      "kind": "regular",
+      "entregaFixa": true
     },
     {
       "id": 76,
@@ -971,7 +975,8 @@
       "prices": {
         "G": 25
       },
-      "kind": "regular"
+      "kind": "regular",
+      "entregaFixa": true
     },
     {
       "id": 77,
@@ -981,7 +986,8 @@
       "prices": {
         "G": 28
       },
-      "kind": "regular"
+      "kind": "regular",
+      "entregaFixa": true
     },
     {
       "id": 78,
@@ -991,7 +997,8 @@
       "prices": {
         "G": 38
       },
-      "kind": "regular"
+      "kind": "regular",
+      "entregaFixa": true
     },
     {
       "id": 79,
@@ -1314,31 +1321,46 @@
       "id": 103,
       "cat": "Bebidas",
       "name": "REFRIGERANTE 2 LITROS",
-      "desc": "",
+      "desc": "Escolha o sabor: Coca-Cola, Coca-Cola Zero, Guaraná, Fanta Laranja, Sprite Zero, Sprite.",
       "prices": {
-        "Unidade": 14
+        "Coca-Cola": 14,
+        "Coca-Cola Zero": 14,
+        "Guaraná": 14,
+        "Fanta Laranja": 14,
+        "Sprite Zero": 14,
+        "Sprite": 14
       },
-      "kind": "regular"
+      "kind": "refrigerante"
     },
     {
       "id": 104,
       "cat": "Bebidas",
       "name": "REFRIGERANTE 1 LITRO",
-      "desc": "",
+      "desc": "Escolha o sabor: Coca-Cola, Coca-Cola Zero, Guaraná, Fanta Laranja, Sprite Zero, Sprite.",
       "prices": {
-        "Unidade": 10
+        "Coca-Cola": 10,
+        "Coca-Cola Zero": 10,
+        "Guaraná": 10,
+        "Fanta Laranja": 10,
+        "Sprite Zero": 10,
+        "Sprite": 10
       },
-      "kind": "regular"
+      "kind": "refrigerante"
     },
     {
       "id": 105,
       "cat": "Bebidas",
       "name": "REFRIGERANTE LATA 350 ML",
-      "desc": "",
+      "desc": "Escolha o sabor: Coca-Cola, Coca-Cola Zero, Guaraná, Fanta Laranja, Sprite Zero, Sprite.",
       "prices": {
-        "Unidade": 6
+        "Coca-Cola": 6,
+        "Coca-Cola Zero": 6,
+        "Guaraná": 6,
+        "Fanta Laranja": 6,
+        "Sprite Zero": 6,
+        "Sprite": 6
       },
-      "kind": "regular"
+      "kind": "refrigerante"
     },
     {
       "id": 107,

@@ -17,7 +17,7 @@ window.PERANZZA_CONFIG_READY.then(()=>{
   const n=document.querySelectorAll('#grid .item').length;
   document.getElementById('resultsMeta').textContent=n+(n===1?' opção encontrada':' opções encontradas');
   document.getElementById('mobileCount').textContent=document.getElementById('cartCount').textContent;
-  document.getElementById('mobileTotal').textContent=document.getElementById('subtotal').textContent||'R$ 0,00';
+  document.getElementById('mobileTotal').textContent=money(orderTotals().total ?? orderTotals().subtotal);
  }
  document.addEventListener('peranzza:catalogo-carregado',sync);
  search.addEventListener('input',()=>setTimeout(sync,0));
