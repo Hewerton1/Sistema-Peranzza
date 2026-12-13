@@ -913,7 +913,8 @@
       "prices": {
         "Unidade": 8
       },
-      "kind": "panqueca"
+      "kind": "panqueca",
+      "entregaFixa": true
     },
     {
       "id": 71,
@@ -923,7 +924,8 @@
       "prices": {
         "Unidade": 8
       },
-      "kind": "panqueca"
+      "kind": "panqueca",
+      "entregaFixa": true
     },
     {
       "id": 72,
@@ -933,7 +935,8 @@
       "prices": {
         "Unidade": 8
       },
-      "kind": "panqueca"
+      "kind": "panqueca",
+      "entregaFixa": true
     },
     {
       "id": 73,
@@ -943,7 +946,8 @@
       "prices": {
         "Unidade": 8
       },
-      "kind": "panqueca"
+      "kind": "panqueca",
+      "entregaFixa": true
     },
     {
       "id": 74,
@@ -953,7 +957,8 @@
       "prices": {
         "Unidade": 8
       },
-      "kind": "panqueca"
+      "kind": "panqueca",
+      "entregaFixa": true
     },
     {
       "id": 75,
